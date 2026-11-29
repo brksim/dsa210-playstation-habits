@@ -1,0 +1,88 @@
+# The Half-Life of Hype: Seven Years of My PlayStation Habits
+
+**DSA 210 – Introduction to Data Science · Sabancı University · Fall 2026**
+Individual course project by Berkay Şimşek
+
+> Every autumn a new FIFA / EA SPORTS FC comes out and I play it a lot — then interest fades. How fast does that hype decay, and how did big life changes (pandemic, university entrance exam, moving to university) reshape my gaming?
+
+---
+
+## Motivation
+
+Sony keeps a daily log of how long I play each game online. My export covers **June 2019 – November 2026**: more than seven years, spanning high school, the COVID-19 lockdown, my university entrance exam (YKS) year, a preparatory year in a dormitory without my console, and university life in my own flat. This personal log lets me measure two things that are usually only felt: how quickly the excitement for a new game wears off, and how strongly life circumstances drive leisure time.
+
+## Data
+
+| Source | What it contains | How it is collected |
+|---|---|---|
+| **Sony Data Access Request – "Gameplay Online" (main dataset)** | Daily play time and online session count per game, June 2019 – November 2026: 1,097 game-days, 21 games, ~1,540 hours | PlayStation Account Management → Privacy Settings → Data Access Request → cleaned into `data/processed/gameplay_daily.csv` |
+| PlayStation trophy history | Trophies with exact timestamps, including offline story games | PlayStation Network API via [PSNAWP](https://pypi.org/project/PSNAWP/) (`src/collect_psn_data.py`) |
+| Game release dates | Official release date of each FIFA / FC edition | Public sources (EA, Wikipedia) |
+| Life-phase calendar | Dates of the phases listed below | Self-reported |
+| Istanbul daily weather *(optional)* | Precipitation and temperature per day | [Open-Meteo](https://open-meteo.com/) historical API |
+
+Only the gameplay sheet of the Sony export is used. Account, device, wallet and transaction sheets are excluded and never committed. Access tokens live in a local `.env` file that is git-ignored.
+
+**Known limitation:** the Sony sheet records *online* play only. Offline single-player games (e.g. God of War) and Fortnite are missing, so totals understate my real play time (Sony's 2025 Wrap-Up reports 667 h vs 326 h here). The analysis therefore focuses on *changes over time* within online play, mainly FIFA/FC and Call of Duty, which are online-first games. Trophy timestamps are used as a cross-check for offline play.
+
+### Life phases
+
+| Phase | Approx. period | Situation |
+|---|---|---|
+| A. High school / lockdown | Jun 2019 – Jun 2020 | Regular play, COVID-19 lockdown from March 2020 |
+| B. Final high-school years | Jul 2020 – Jun 2021 | School load increases |
+| C. YKS year | Jul 2021 – Jun 2022 | University entrance exam preparation (exam in June 2022) |
+| D. Preparatory year | Sep 2022 – Jun 2023 | Sabancı prep year, living in a dorm, console left at home |
+| E. University, own flat | Sep 2023 – now | Console available again |
+
+*(Exact boundaries are finalised during data cleaning.)*
+
+## Research questions and hypotheses
+
+**RQ1 – Hype decay (main question).** After I start a new FIFA/FC edition, how quickly does my play time decline?
+- Model weekly play time after the first play day as an exponential decay, and estimate each edition's **half-life**.
+- *H₀:* weekly play time in the first 4 weeks equals play time in weeks 5–12 (Mann–Whitney U / Welch t-test).
+- *H₀:* the decay rate is the same for every edition (compare FIFA 20, FC 24, FC 25 and FC 26).
+- Does a new edition immediately replace the old one (cannibalisation around release day)?
+
+**RQ2 – Life phases.** How much did each life phase change my gaming?
+- *H₀:* mean weekly play time is equal across phases (Kruskal–Wallis, then pairwise tests with Bonferroni correction).
+- *H₀:* the share of days I play at all is the same across phases (chi-square test of independence).
+- Phase D is a natural experiment: low play there reflects **no access** to the console, while phase C reflects **choice** (the console was at home).
+
+**RQ3 – Weekly rhythm.** *H₀:* play time is spread evenly across the days of the week (chi-square goodness-of-fit). First look: weekend days average ~1.9 h vs ~1.4 h on weekdays.
+
+**RQ4 – Weather *(optional)*.** *H₀:* play time is the same on rainy and dry days.
+
+## Planned methods
+
+- **Cleaning:** parse the Sony sheet, convert durations from seconds to hours, fill non-play days with zero, label each day with its phase and edition.
+- **EDA:** weekly time series with phases shaded, overlaid hype curves aligned at day 0, weekday profile, game-share plot over time.
+- **Modelling and tests:** exponential decay fit (`scipy.optimize.curve_fit`), Mann–Whitney U, Kruskal–Wallis, chi-square tests, Bonferroni correction.
+- **Presentation:** interactive Plotly charts published through GitHub Pages, plus a written summary in this README.
+
+## Repository structure
+
+```
+├── data/
+│   ├── raw/          # trophy data from PSNAWP (Sony export is never committed)
+│   └── processed/    # cleaned tables used in the analysis
+├── notebooks/        # EDA and analysis notebooks
+├── src/              # collection and cleaning scripts
+├── figures/          # exported charts
+└── README.md
+```
+
+## Timeline
+
+| Dates | Work |
+|---|---|
+| by 30 Nov | Repository setup, Sony data export, clean daily dataset |
+| 1–2 Dec | Release dates, life-phase calendar, trophy data |
+| 8–20 Dec | Exploratory analysis, hype curves |
+| 21 Dec – 3 Jan | Decay models, hypothesis tests, Plotly visualisations |
+| 4–10 Jan | Final README / presentation, make repository public |
+
+## Status
+
+🟡 Data collected and cleaned; exploratory analysis starting.
