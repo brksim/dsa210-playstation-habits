@@ -32,7 +32,8 @@ Only the gameplay sheet of the Sony export is used. Account, device, wallet and 
 | A. High school / lockdown | Jun 2019 – Jun 2020 | Regular play, COVID-19 lockdown from March 2020 |
 | B. Final high-school years | Jul 2020 – Jun 2021 | School load increases |
 | C. YKS year | Jul 2021 – Jun 2022 | University entrance exam preparation (exam in June 2022) |
-| D. Preparatory year | Sep 2022 – Jun 2023 | Sabancı prep year, living in a dorm, console left at home |
+| D1. Prep year, fall | Sep 2022 – Feb 2023 | Sabancı prep year, living in a dorm, console left at home |
+| D2. Prep year, spring | Feb – Jun 2023 | After the 6 February 2023 earthquakes teaching was partly online, so I was partly at home with the console |
 | E. University, own flat | Sep 2023 – now | Console available again |
 
 *(Exact boundaries are finalised during data cleaning.)*
@@ -48,7 +49,7 @@ Only the gameplay sheet of the Sony export is used. Account, device, wallet and 
 **RQ2 – Life phases.** How much did each life phase change my gaming?
 - *H₀:* mean weekly play time is equal across phases (Kruskal–Wallis, then pairwise tests with Bonferroni correction).
 - *H₀:* the share of days I play at all is the same across phases (chi-square test of independence).
-- Phase D is a natural experiment: low play there reflects **no access** to the console, while phase C reflects **choice** (the console was at home).
+- Phases C and D form a natural experiment: low play in D1 reflects **no access** to the console, phase C reflects **choice** (the console was at home), and D2 shows what happens when access returns (0.5 → 4.4 hours per week).
 
 **RQ3 – Weekly rhythm.** *H₀:* play time is spread evenly across the days of the week (chi-square goodness-of-fit). First look: weekend days average ~1.9 h vs ~1.4 h on weekdays.
 
