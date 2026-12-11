@@ -42,7 +42,7 @@ Only the gameplay sheet of the Sony export is used. Account, device, wallet and 
 **RQ1 – Hype decay (main question).** After I start a new FIFA/FC edition, how quickly does my play time decline?
 - Model weekly play time after the first play day as an exponential decay, and estimate each edition's **half-life**.
 - *H₀:* weekly play time in the first 4 weeks equals play time in weeks 5–12 (Mann–Whitney U / Welch t-test).
-- *H₀:* the decay rate is the same for every edition (compare FIFA 20, FC 24, FC 25 and FC 26).
+- *H₀:* the decay rate is the same for every edition (compare FIFA 20, FC 24, FC 25 and FC 26). First EDA result: every edition reaches 50% of its total play time after 90–100 days.
 - Does a new edition immediately replace the old one (cannibalisation around release day)?
 
 **RQ2 – Life phases.** How much did each life phase change my gaming?
@@ -85,4 +85,4 @@ Only the gameplay sheet of the Sony export is used. Account, device, wallet and 
 
 ## Status
 
-🟡 Data collected and cleaned; exploratory analysis starting.
+🟡 Exploratory analysis done (`notebooks/01_eda.ipynb`, figures in `figures/`); hypothesis tests next.
