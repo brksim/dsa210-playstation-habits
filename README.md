@@ -86,4 +86,4 @@ Only the gameplay sheet of the Sony export is used. Account, device, wallet and 
 
 ## Status
 
-🟡 Exploratory analysis done (`notebooks/01_eda.ipynb`, figures in `figures/`); hypothesis tests next.
+🟡 Exploratory analysis (`notebooks/01_eda.ipynb`) and hypothesis tests (`notebooks/02_hypothesis_tests.ipynb`) done; interactive Plotly presentation next.
