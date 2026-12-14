@@ -42,77 +42,78 @@ For four different editions, released in four different years, I played half of 
 
 ## Data
 
-| Source | What it contains | How it is collected |
-|---|---|---|
-| **Sony Data Access Request – "Gameplay Online" (main dataset)** | Daily play time and online session count per game, June 2019 – November 2026: 1,097 game-days, 21 games, ~1,540 hours | PlayStation Account Management → Privacy Settings → Data Access Request → cleaned into `data/processed/gameplay_daily.csv` |
-| PlayStation trophy history | Trophies with exact timestamps, including offline story games | PlayStation Network API via [PSNAWP](https://pypi.org/project/PSNAWP/) (`src/collect_psn_data.py`) |
-| Game release dates | Official release date of each FIFA / FC edition | Public sources (EA, Wikipedia) |
-| Life-phase calendar | Dates of the phases listed below | Self-reported |
-| Istanbul daily weather *(optional)* | Precipitation and temperature per day | [Open-Meteo](https://open-meteo.com/) historical API |
+| Source | Content |
+|---|---|
+| **Sony Data Access Request – "Gameplay Online" sheet** | Play time and number of online sessions per game per day, Jun 2019 – Nov 2026. Requested via PlayStation Account Management → Privacy Settings → Data Access Request. |
+| Life-phase calendar | My own timeline: school years, YKS date (18–19 June 2022), dorm period, the 6 February 2023 earthquakes, move to my own flat. |
 
-Only the gameplay sheet of the Sony export is used. Account, device, wallet and transaction sheets are excluded and never committed. Access tokens live in a local `.env` file that is git-ignored.
+**Privacy.** The Sony export also contains account, device, wallet and transaction sheets. Only the gameplay sheet is read; the raw export is never committed (`.gitignore` blocks `*.xlsx` and `*.zip`).
 
-**Known limitation:** the Sony sheet records *online* play only. Offline single-player games (e.g. God of War) and Fortnite are missing, so totals understate my real play time (Sony's 2025 Wrap-Up reports 667 h vs 326 h here). The analysis therefore focuses on *changes over time* within online play, mainly FIFA/FC and Call of Duty, which are online-first games. Trophy timestamps are used as a cross-check for offline play.
+**Life phases used in the analysis**
 
-### Life phases
+| Phase | Period |
+|---|---|
+| Pre-pandemic | 27 Jun 2019 – 10 Mar 2020 |
+| Lockdown | 11 Mar – 31 Jul 2020 |
+| Grade 11 | Aug 2020 – Jun 2021 |
+| Grade 12 / YKS | Jul 2021 – 19 Jun 2022 |
+| Post-exam summer | 20 Jun – 18 Sep 2022 |
+| Prep fall (dorm) | 19 Sep 2022 – 5 Feb 2023 |
+| Prep spring (hybrid) | 6 Feb – 30 Jun 2023 |
+| Summer 2023 | Jul – Aug 2023 |
+| University (own flat) | Sep 2023 – Nov 2026 |
 
-| Phase | Approx. period | Situation |
-|---|---|---|
-| A. High school / lockdown | Jun 2019 – Jun 2020 | Regular play, COVID-19 lockdown from March 2020 |
-| B. Final high-school years | Jul 2020 – Jun 2021 | School load increases |
-| C. YKS year | Jul 2021 – Jun 2022 | University entrance exam preparation (exam in June 2022) |
-| D1. Prep year, fall | Sep 2022 – Feb 2023 | Sabancı prep year, living in a dorm, console left at home |
-| D2. Prep year, spring | Feb – Jun 2023 | After the 6 February 2023 earthquakes teaching was partly online, so I was partly at home with the console |
-| E. University, own flat | Sep 2023 – now | Console available again |
+## Methods
 
-*(Exact boundaries are finalised during data cleaning.)*
+1. **Cleaning** (`src/clean_sony_export.py`): read the gameplay sheet, convert seconds to hours, and add the days with no play as zeros, so every calendar day exists (`data/processed/daily_calendar.csv`).
+2. **Exploratory analysis** ([`notebooks/01_eda.ipynb`](notebooks/01_eda.ipynb)): weekly time series, phase averages, season curves for each FIFA/FC edition aligned at the first day I played it, weekday profile, game mix by year.
+3. **Half-life:** for each edition, the number of days until 50% of its total play time was reached.
+4. **Hypothesis tests** ([`notebooks/02_hypothesis_tests.ipynb`](notebooks/02_hypothesis_tests.ipynb)), α = 0.05, with Bonferroni correction where several related tests are run. Play time is heavily skewed (many zero weeks), so rank-based tests are used instead of t-tests and ANOVA.
 
-## Research questions and hypotheses
+| Question | H₀ | Test | Result |
+|---|---|---|---|
+| Does weekly play time differ across life phases? | Same distribution in every phase | Kruskal–Wallis + 5 planned Mann–Whitney U pairs | **Rejected** (p < 10⁻²³) |
+| Does *whether* I play depend on the phase? | Playing is independent of phase | Chi-square test of independence | **Rejected** (p < 10⁻⁹⁰) |
+| Dorm fall vs hybrid spring: share of days played | Same share | Fisher's exact test | **Rejected** (p ≈ 10⁻⁸) |
+| Are play days spread evenly over the week? | Uniform over weekdays | Chi-square goodness-of-fit | Rejected, but only just (p = 0.048) |
+| Are weekend days longer? | Not longer than weekdays | One-sided Mann–Whitney U | **Rejected** (p ≈ 10⁻⁸) |
+| Are the first 90 days of an edition more intense? | Not higher than the rest of the season | One-sided Mann–Whitney U, per edition | **Rejected** for all 4 editions |
+| Is the ~3-month half-life just chance? | Week order within a season is random | Permutation test (10,000 shuffles), per edition | **Rejected** for all 4 editions |
+| Is the early hype equally strong every year? | Same first-90-day distribution for all editions | Kruskal–Wallis | **Rejected** (p = 0.001) |
 
-**RQ1 – Hype decay (main question).** After I start a new FIFA/FC edition, how quickly does my play time decline?
-- Model weekly play time after the first play day as an exponential decay, and estimate each edition's **half-life**.
-- *H₀:* weekly play time in the first 4 weeks equals play time in weeks 5–12 (Mann–Whitney U / Welch t-test).
-- *H₀:* the decay rate is the same for every edition (compare FIFA 20, FC 24, FC 25 and FC 26). First EDA result: every edition reaches 50% of its total play time after 90–100 days.
-- Does a new edition immediately replace the old one (cannibalisation around release day)?
+Not significant after correction: hybrid spring vs dorm fall in *weekly hours* (most weeks are zero in both), and university vs pre-pandemic.
 
-**RQ2 – Life phases.** How much did each life phase change my gaming?
-- *H₀:* mean weekly play time is equal across phases (Kruskal–Wallis, then pairwise tests with Bonferroni correction).
-- *H₀:* the share of days I play at all is the same across phases (chi-square test of independence).
-- Phases C and D form a natural experiment: low play in D1 reflects **no access** to the console, phase C reflects **choice** (the console was at home), and D2 shows what happens when access returns (0.5 → 4.4 hours per week).
+## Limitations
 
-**RQ3 – Weekly rhythm.** *H₀:* play time is spread evenly across the days of the week (chi-square goodness-of-fit). First look: weekend days average ~1.9 h vs ~1.4 h on weekdays.
+- **Online play only.** The Sony sheet records online sessions. Offline single-player games (e.g. God of War) and Fortnite are missing, so totals understate my real play time (Sony's 2025 Wrap-Up shows 667 h vs 326 h here). FIFA/FC and Call of Duty, the main games here, are played online, so the trends are reliable; absolute totals are not.
+- **Four editions.** The half-life result rests on four seasons; FIFA 21–23 fall into the exam and dorm years and have too little play.
+- **Weeks are not independent.** Habits carry over from one week to the next, so p-values are best read as strong indications, not exact probabilities.
+- **Phase boundaries are approximate** and come from my own memory.
 
-**RQ4 – Weather *(optional)*.** *H₀:* play time is the same on rainy and dry days.
+## Reproduce
 
-## Planned methods
+```bash
+pip install -r requirements.txt
+python src/clean_sony_export.py path/to/your/DataReport.xlsx   # → data/processed/gameplay_daily.csv
+jupyter notebook notebooks/                                     # run 01_eda, then 02_hypothesis_tests
+```
 
-- **Cleaning:** parse the Sony sheet, convert durations from seconds to hours, fill non-play days with zero, label each day with its phase and edition.
-- **EDA:** weekly time series with phases shaded, overlaid hype curves aligned at day 0, weekday profile, game-share plot over time.
-- **Modelling and tests:** exponential decay fit (`scipy.optimize.curve_fit`), Mann–Whitney U, Kruskal–Wallis, chi-square tests, Bonferroni correction.
-- **Presentation:** interactive Plotly charts published through GitHub Pages, plus a written summary in this README.
+`src/collect_psn_data.py` (optional) pulls trophy history through the PlayStation Network API with [PSNAWP](https://pypi.org/project/PSNAWP/); it needs an `NPSSO` token in a local `.env` file (see `.env.example`).
 
 ## Repository structure
 
 ```
-├── data/
-│   ├── raw/          # trophy data from PSNAWP (Sony export is never committed)
-│   └── processed/    # cleaned tables used in the analysis
-├── notebooks/        # EDA and analysis notebooks
-├── src/              # collection and cleaning scripts
-├── figures/          # exported charts
-└── README.md
+├── data/processed/    # gameplay_daily.csv (cleaned Sony data), daily_calendar.csv (every day + phase)
+├── notebooks/         # 01_eda.ipynb, 02_hypothesis_tests.ipynb
+├── figures/           # all charts used above
+├── src/               # clean_sony_export.py, collect_psn_data.py
+└── requirements.txt
 ```
 
-## Timeline
+## More figures
 
-| Dates | Work |
+| | |
 |---|---|
-| by 30 Nov | Repository setup, Sony data export, clean daily dataset |
-| 1–2 Dec | Release dates, life-phase calendar, trophy data |
-| 8–20 Dec | Exploratory analysis, hype curves |
-| 21 Dec – 3 Jan | Decay models, hypothesis tests, Plotly visualisations |
-| 4–10 Jan | Final README / presentation, make repository public |
-
-## Status
-
-🟡 Exploratory analysis (`notebooks/01_eda.ipynb`) and hypothesis tests (`notebooks/02_hypothesis_tests.ipynb`) done; interactive Plotly presentation next.
+| ![Monthly play time per season](figures/fifa_monthly_seasons.png) | ![Half-life permutation test](figures/half_life_permutation.png) |
+| ![Weekly hours by phase](figures/phases_hours_per_week.png) | ![Weekday profile](figures/weekday_profile.png) |
+| ![Game mix by year](figures/game_family_by_year.png) | |
