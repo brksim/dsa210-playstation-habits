@@ -3,13 +3,42 @@
 **DSA 210 – Introduction to Data Science · Sabancı University · Fall 2026**
 Individual course project by Berkay Şimşek
 
-> Every autumn a new FIFA / EA SPORTS FC comes out and I play it a lot — then interest fades. How fast does that hype decay, and how did big life changes (pandemic, university entrance exam, moving to university) reshape my gaming?
+> Every autumn a new FIFA / EA SPORTS FC comes out, I play it a lot, and then interest fades. **How fast does that hype fade?** And how much did big life changes (the pandemic, the university entrance exam, moving into a dorm without my console) reshape my gaming?
+
+Data: my own daily PlayStation log, **June 2019 – November 2026**: 1,540 hours, 1,097 game-days, 21 games.
 
 ---
 
-## Motivation
+## Key findings
 
-Sony keeps a daily log of how long I play each game online. My export covers **June 2019 – November 2026**: more than seven years, spanning high school, the COVID-19 lockdown, my university entrance exam (YKS) year, a preparatory year in a dormitory without my console, and university life in my own flat. This personal log lets me measure two things that are usually only felt: how quickly the excitement for a new game wears off, and how strongly life circumstances drive leisure time.
+**1. Every FIFA / FC has the same half-life: about 3 months.**
+For four different editions, released in four different years, I played half of all the hours I would ever spend on the game within **90–100 days** of starting it. If the weeks of a season were in random order, the half-life would be 22–26 weeks; the real one is 12–14 weeks every time (permutation test, p ≤ 0.012 for each edition).
+
+![Cumulative share of play time per edition](figures/fifa_cumulative_share.png)
+
+**2. Hype is a season, not a spike.** I play 2.2–2.8× more per day in the first 90 days than in the rest of the season. Play time does not collapse right after release: there is a plateau of 3–5 months, then a fade in spring. How *strong* the start is changes from year to year (FC 24 started strongest), but the *shape* stays the same.
+
+**3. Life decides how much I play. Choice beats access.**
+
+![Weekly play time with life phases](figures/weekly_timeseries.png)
+
+| Phase | Hours per week | Days I played |
+|---|---|---|
+| COVID-19 lockdown (2020) | **10.1** | 84% |
+| Before the pandemic | 4.0 | 34% |
+| Grade 11, exam prep starts | 2.0 | 37% |
+| **Grade 12 / YKS year** (console at home) | **0.0** | **0%** |
+| **Prep year, fall, dorm** (no console) | 0.5 | 6% |
+| Prep year, spring, after the Feb 2023 earthquakes (hybrid teaching, partly home) | 4.4 | 31% |
+| University, own flat (since Sep 2023) | 5.6 | 45% |
+
+- In my YKS year the console was at home, and I still did not play for a single week. That is a *choice*.
+- In the dorm I had *no access*, but I still played a little during visits home, so it is slightly higher than the YKS year.
+- When teaching moved partly online after the earthquakes and I was home more, play came back immediately (6% → 31% of days).
+
+**4. Weekends are longer, not more frequent.** At university I play on weekend days somewhat more often, but above all weekend days are **1.8× longer** (1.17 h vs 0.65 h per day).
+
+---
 
 ## Data
 
