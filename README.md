@@ -1,6 +1,6 @@
 # The Half-Life of Hype: Seven Years of My PlayStation Habits
 
-**DSA 210 – Introduction to Data Science · Sabancı University · Fall 2026**
+**DSA 210 – Introduction to Data Science · Sabancı University · Fall 2026**<br>
 Individual course project by Berkay Şimşek
 
 > Every autumn a new FIFA / EA SPORTS FC comes out, I play it a lot, and then interest fades. **How fast does that hype fade?** And how much did big life changes (the pandemic, the university entrance exam, moving into a dorm without my console) reshape my gaming?
