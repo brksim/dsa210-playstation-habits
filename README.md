@@ -1,119 +1,167 @@
-# The Half-Life of Hype: Seven Years of My PlayStation Habits
+# The Half-Life of Hype 🎮
+
+### Seven years of my PlayStation data. Four FIFA seasons. One surprisingly consistent milestone.
 
 **DSA 210 – Introduction to Data Science · Sabancı University · Fall 2026**<br>
 Individual course project by Berkay Şimşek
 
-> Every autumn a new FIFA / EA SPORTS FC comes out, I play it a lot, and then interest fades. **How fast does that hype fade?** And how much did big life changes (the pandemic, the university entrance exam, moving into a dorm without my console) reshape my gaming?
+Every autumn a new FIFA / EA SPORTS FC comes out. I play it a lot for a while, and eventually move on. **How predictable is that cycle?** And how much did big life events (the pandemic, the university entrance exam, a dorm year without my console) change how much I play?
 
-Data: my own daily PlayStation log, **June 2019 – November 2026**: 1,540 hours, 1,097 game-days, 21 games.
+I requested my personal gameplay history from Sony to find out.
+
+| **1,537** | **2,694** | **965** | **21** |
+|:---:|:---:|:---:|:---:|
+| recorded hours | calendar days (Jun 2019 – Nov 2026) | days with play | games |
 
 ---
 
-## Key findings
+## 1. The 95-day milestone
 
-**1. Every FIFA / FC has the same half-life: about 3 months.**
-For four different editions, released in four different years, I played half of all the hours I would ever spend on the game within **90–100 days** of starting it. If the weeks of a season were in random order, the half-life would be 22–26 weeks; the real one is 12–14 weeks every time (permutation test, p ≤ 0.012 for each edition).
+For each FIFA / FC edition I start the clock on the first day I played it and follow it for 365 days. **T50** (my "half-life") is the number of days until I had played half of that season's recorded hours.
+
+| | FIFA 20 | FC 24 | FC 25 | FC 26 |
+|---|:---:|:---:|:---:|:---:|
+| Recorded hours | 191 | 307 | 201 | 209 |
+| **T50** | **93 days** | **100 days** | **90 days** | **97 days** |
+
+Seasons with 191 to 307 hours all reached their halfway point within the same **10-day range** (mean 95 days, SD 4.4). If I played the same amount every day, T50 would be 182 days. FIFA 21, which I played during exam preparation with only 47 hours, also has **T50 = 93 days**.
 
 ![Cumulative share of play time per edition](figures/fifa_cumulative_share.png)
 
-**2. Hype is a season, not a spike.** I play 2.2–2.8× more per day in the first 90 days than in the rest of the season. Play time does not collapse right after release: there is a plateau of 3–5 months, then a fade in spring. How *strong* the start is changes from year to year (FC 24 started strongest), but the *shape* stays the same.
+- **Front-loaded:** I play **2.4–2.9× more per day in the first 90 days** than in the rest of the season, and this holds for any cut-off from 60 to 150 days.
+- **Not chance:** shuffling the weeks of a season reaches 50% around week 26; the real seasons reach it in week 13–15 (permutation test, all four editions significant).
+- **Predictable:** predicting each new edition's T50 as the average of the earlier ones misses by 5.4 days on average (an even-play baseline misses by 86). My written-down prediction for the next edition I start: **T50 ≈ 95 days**.
 
-**3. Life decides how much I play. Choice beats access.**
+## 2. The halfway point is consistent – the ending is not
+
+![T25, T50, T75 and T90 per edition](figures/season_milestones.png)
+
+The editions agree closely at 50%, but not at the other milestones: T75 spans 51 days and **T90 spans 111 days** (193–304). I reach the halfway point at almost the same time every year, but how long I keep playing after that varies a lot.
+
+## 3. When FIFA fades, gaming fades
+
+![FIFA/FC vs all other recorded play](figures/fifa_share_seasons.png)
+
+For FC 24–26 the new edition is almost all of my recorded play for six months. When FIFA hours drop in spring, **total** recorded play drops too: I am mostly not switching to other recorded games, I am playing less overall. The exception is summer (e.g. Call of Duty in summer 2025). Because every season starts in autumn, the season shape overlaps with the academic year, and the data cannot fully separate "interest in the game" from "time available".
+
+## 4. When life gets in the way
 
 ![Weekly play time with life phases](figures/weekly_timeseries.png)
 
-| Phase | Hours per week | Days I played |
-|---|---|---|
-| COVID-19 lockdown (2020) | **10.1** | 84% |
-| Before the pandemic | 4.0 | 34% |
-| Grade 11, exam prep starts | 2.0 | 37% |
-| **Grade 12 / YKS year** (console at home) | **0.0** | **0%** |
-| **Prep year, fall, dorm** (no console) | 0.5 | 6% |
-| Prep year, spring, after the Feb 2023 earthquakes (hybrid teaching, partly home) | 4.4 | 31% |
-| University, own flat (since Sep 2023) | 5.6 | 45% |
+| Life phase | Hours per week | Days with play |
+|---|:---:|:---:|
+| Before the pandemic (Jun 2019 – Mar 2020) | 4.0 | 34% |
+| COVID-19 lockdown (Mar – Jul 2020) | **10.4** | **84%** |
+| Grade 11, exam preparation starts | 2.0 | 37% |
+| **Grade 12 / YKS year** – console at home | **0.0** | **0%** |
+| **Prep year fall, dorm** – console not with me | 0.5 | 6% |
+| Prep year spring, after the Feb 2023 earthquakes (hybrid teaching, partly home) | 4.4 | 31% |
+| University, own flat (Sep 2023 – Nov 2026) | 5.6 | 45% |
 
-- In my YKS year the console was at home, and I still did not play for a single week. That is a *choice*.
-- In the dorm I had *no access*, but I still played a little during visits home, so it is slightly higher than the YKS year.
-- When teaching moved partly online after the earthquakes and I was home more, play came back immediately (6% → 31% of days).
+- **No gameplay was recorded in the 354 days of my YKS year**, although the console was at home. Having the console did not mean using it.
+- In the dorm semester, without the console, a little play was still recorded (8 of 140 days).
+- In spring 2023 teaching was partly online and I spent more time at home; the share of days with play rose from 6% to 31%. Season, course load and other things changed at the same time, so this is an association, not a measured effect of access alone.
 
-**4. Weekends are longer, not more frequent.** At university I play on weekend days somewhat more often, but above all weekend days are **1.8× longer** (1.17 h vs 0.65 h per day).
+## 5. Weekends: more often *and* longer
+
+![Weekday vs weekend](figures/weekday_profile.png)
+
+In the university period I play on **54% of weekend days vs 42% of weekdays** (+30%), and on days I play, weekend days are **2.15 h vs 1.57 h** (+37%). Together that is about **80% more recorded play per calendar day** (1.17 h vs 0.65 h).
+
+## 6. Personal records
+
+| | |
+|---|---|
+| Longest streak of days with play | **45 days**, ending 6 May 2020 (lockdown) |
+| Longest period with no recorded play | **360 days**, ending 22 June 2022 (three days after YKS) |
+| Chance I play tomorrow if I played today | **72%** (16% if I did not) |
 
 ---
 
-## Data
+## Statistical evidence
 
-| Source | Content |
-|---|---|
-| **Sony Data Access Request – "Gameplay Online" sheet** | Play time and number of online sessions per game per day, Jun 2019 – Nov 2026. Requested via PlayStation Account Management → Privacy Settings → Data Access Request. |
-| Life-phase calendar | My own timeline: school years, YKS date (18–19 June 2022), dorm period, the 6 February 2023 earthquakes, move to my own flat. |
+All tests use α = 0.05 and a Bonferroni correction where several related tests are run. Play time is heavily skewed, so rank-based tests are used instead of t-tests / ANOVA. Details and code: [`notebooks/02_hypothesis_tests.ipynb`](notebooks/02_hypothesis_tests.ipynb).
 
-**Privacy.** The Sony export also contains account, device, wallet and transaction sheets. Only the gameplay sheet is read; the raw export is never committed (`.gitignore` blocks `*.xlsx` and `*.zip`).
-
-**Life phases used in the analysis**
-
-| Phase | Period |
-|---|---|
-| Pre-pandemic | 27 Jun 2019 – 10 Mar 2020 |
-| Lockdown | 11 Mar – 31 Jul 2020 |
-| Grade 11 | Aug 2020 – Jun 2021 |
-| Grade 12 / YKS | Jul 2021 – 19 Jun 2022 |
-| Post-exam summer | 20 Jun – 18 Sep 2022 |
-| Prep fall (dorm) | 19 Sep 2022 – 5 Feb 2023 |
-| Prep spring (hybrid) | 6 Feb – 30 Jun 2023 |
-| Summer 2023 | Jul – Aug 2023 |
-| University (own flat) | Sep 2023 – Nov 2026 |
-
-## Methods
-
-1. **Cleaning** (`src/clean_sony_export.py`): read the gameplay sheet, convert seconds to hours, and add the days with no play as zeros, so every calendar day exists (`data/processed/daily_calendar.csv`).
-2. **Exploratory analysis** ([`notebooks/01_eda.ipynb`](notebooks/01_eda.ipynb)): weekly time series, phase averages, season curves for each FIFA/FC edition aligned at the first day I played it, weekday profile, game mix by year.
-3. **Half-life:** for each edition, the number of days until 50% of its total play time was reached.
-4. **Hypothesis tests** ([`notebooks/02_hypothesis_tests.ipynb`](notebooks/02_hypothesis_tests.ipynb)), α = 0.05, with Bonferroni correction where several related tests are run. Play time is heavily skewed (many zero weeks), so rank-based tests are used instead of t-tests and ANOVA.
+<details>
+<summary><b>Show all tests and results</b></summary>
 
 | Question | H₀ | Test | Result |
 |---|---|---|---|
-| Does weekly play time differ across life phases? | Same distribution in every phase | Kruskal–Wallis + 5 planned Mann–Whitney U pairs | **Rejected** (p < 10⁻²³) |
-| Does *whether* I play depend on the phase? | Playing is independent of phase | Chi-square test of independence | **Rejected** (p < 10⁻⁹⁰) |
-| Dorm fall vs hybrid spring: share of days played | Same share | Fisher's exact test | **Rejected** (p ≈ 10⁻⁸) |
-| Are play days spread evenly over the week? | Uniform over weekdays | Chi-square goodness-of-fit | Rejected, but only just (p = 0.048) |
-| Are weekend days longer? | Not longer than weekdays | One-sided Mann–Whitney U | **Rejected** (p ≈ 10⁻⁸) |
-| Are the first 90 days of an edition more intense? | Not higher than the rest of the season | One-sided Mann–Whitney U, per edition | **Rejected** for all 4 editions |
-| Is the ~3-month half-life just chance? | Week order within a season is random | Permutation test (10,000 shuffles), per edition | **Rejected** for all 4 editions |
-| Is the early hype equally strong every year? | Same first-90-day distribution for all editions | Kruskal–Wallis | **Rejected** (p = 0.001) |
+| Weekly play time across life phases | same distribution in every phase | Kruskal–Wallis + 5 pairwise Mann–Whitney U | **Rejected** (p ≈ 10⁻²³); 3 of 5 pairs significant after correction |
+| Playing on a day vs life phase | independent | Chi-square test of independence | **Rejected** (p ≈ 10⁻⁹²) |
+| Dorm fall vs hybrid spring, days with play | same share | Fisher's exact test | **Rejected** (p ≈ 10⁻⁸) |
+| Active days spread evenly over the week | uniform | Chi-square goodness-of-fit | Borderline (p = 0.048), not reliable given dependence |
+| Weekend vs weekday: how often | same probability of playing | 2×2 chi-square | **Rejected** (p ≈ 10⁻⁴) |
+| Weekend vs weekday: how long on active days | not longer on weekends | one-sided Mann–Whitney U | **Rejected** (p ≈ 10⁻⁸) |
+| First 90 days of a season more intense | not higher than days 90–364 | one-sided Mann–Whitney U ×4 | **Rejected** for all 4 editions |
+| Play front-loaded within a season | week order is random | permutation test (10,000 shuffles) ×4 | **Rejected** for all 4; with 4-week blocks 2 of 4 stay significant after correction |
+| Same early intensity for every edition | same first-90-day distribution | Kruskal–Wallis | **Rejected** (p = 0.001) – the timing is similar, the amount is not |
 
-Not significant after correction: hybrid spring vs dorm fall in *weekly hours* (most weeks are zero in both), and university vs pre-pandemic.
+T50 consistency is reported descriptively (mean 95, SD 4.4, range 10 days) rather than with another test.
 
-## Limitations
+**How to read these p-values.** The hypotheses came from exploring the same data, so the tests are exploratory. Days and weeks are also not independent (a day's play correlates ≈ 0.5 with the day before; [autocorrelation chart](figures/autocorrelation.png)), which makes p-values too small. The large effects survive this; the borderline weekday result does not.
 
-- **Online play only.** The Sony sheet records online sessions. Offline single-player games (e.g. God of War) and Fortnite are missing, so totals understate my real play time (Sony's 2025 Wrap-Up shows 667 h vs 326 h here). FIFA/FC and Call of Duty, the main games here, are played online, so the trends are reliable; absolute totals are not.
-- **Four editions.** The half-life result rests on four seasons; FIFA 21–23 fall into the exam and dorm years and have too little play.
-- **Weeks are not independent.** Habits carry over from one week to the next, so p-values are best read as strong indications, not exact probabilities.
-- **Phase boundaries are approximate** and come from my own memory.
+</details>
+
+## Data and its limits
+
+| Source | Content |
+|---|---|
+| **Sony Data Access Request – "Gameplay Online" sheet** | Recorded play time and online sessions per game per day, 27 Jun 2019 – 10 Nov 2026. Requested via PlayStation Account Management → Privacy Settings → Data Access Request. |
+| Sony 2025 Wrap-Up | Hours of my top five games in 2025, typed in from the Wrap-Up screens (`data/processed/wrapup_2025.csv`), used only as a coverage check. |
+| Life-phase calendar | My own timeline: school years, YKS (18–19 June 2022), dorm period, the 6 February 2023 earthquakes, move to my own flat. |
+
+**The data is incomplete.** For 2025 the gameplay sheet holds **326 of the 667 hours** in Sony's Wrap-Up (49%). Fortnite (148 h) and God of War Ragnarök (31 h) are missing entirely, and even FC 25 and FC 26 have only 48% and 63% of their Wrap-Up hours. All results are therefore about *recorded* gameplay; totals are underestimates. The timing results assume that the recorded share of a game's play stays roughly stable over a season, which I cannot verify. Details: [`notebooks/03_extensions.ipynb`](notebooks/03_extensions.ipynb), section 1.
+
+**Other limitations**
+- Four main seasons (plus FIFA 21 as a check); FIFA 22 and 23 have too few hours, FIFA 19 started before the export.
+- The hypotheses were formed from the same data (exploratory analysis).
+- Consecutive days and weeks are strongly correlated.
+- Life-phase boundaries are approximate, from memory.
+- Seasons always start in autumn, so season timing and the academic year overlap.
+
+**Privacy.** The Sony export also contains account, device, wallet and transaction sheets. Only the gameplay sheet is read, and the raw export is never committed (`.gitignore` blocks `*.xlsx` and `*.zip`).
+
+## Methods in short
+
+- **Cleaning** – `src/clean_sony_export.py` reads only the gameplay sheet and converts seconds to hours.
+- **Calendar and phases** – `src/common.py` adds every day without play as zero and labels each day with its life phase; the notebooks save the result as `data/processed/daily_calendar.csv`.
+- **Seasons** – a fixed 365-day window from the first day I played each edition, used identically in all notebooks.
+- **T50 ("half-life")** – the informal name used here for the days needed to reach 50% of a season's recorded hours. It measures *when* play accumulates and does not assume exponential decay. T25, T75 and T90 are defined the same way.
+
+## Notebooks
+
+| Notebook | Content |
+|---|---|
+| [`01_eda.ipynb`](notebooks/01_eda.ipynb) | Data preparation, seven-year time series, life phases, FIFA/FC seasons, weekday rhythm, game mix |
+| [`02_hypothesis_tests.ipynb`](notebooks/02_hypothesis_tests.ipynb) | All tests, block-permutation sensitivity check, autocorrelation |
+| [`03_extensions.ipynb`](notebooks/03_extensions.ipynb) | Coverage check vs 2025 Wrap-Up, all FIFA editions, T25–T90, FIFA share of play, cut-off sensitivity, T50 prediction, personal records |
 
 ## Reproduce
 
 ```bash
 pip install -r requirements.txt
-python src/clean_sony_export.py path/to/your/DataReport.xlsx   # → data/processed/gameplay_daily.csv
-jupyter notebook notebooks/                                     # run 01_eda, then 02_hypothesis_tests
+python src/clean_sony_export.py path/to/your/DataReport.xlsx   # optional: rebuilds data/processed/gameplay_daily.csv
+jupyter notebook notebooks/                                     # run 01, 02, 03 in order
 ```
 
-`src/collect_psn_data.py` (optional) pulls trophy history through the PlayStation Network API with [PSNAWP](https://pypi.org/project/PSNAWP/); it needs an `NPSSO` token in a local `.env` file (see `.env.example`).
-
-## Repository structure
+The cleaned CSV is in the repository, so the notebooks run without the raw Sony export. `src/collect_psn_data.py` is an optional script that pulls trophy history through the PlayStation Network API ([PSNAWP](https://pypi.org/project/PSNAWP/)); it is not used in the analysis.
 
 ```
-├── data/processed/    # gameplay_daily.csv (cleaned Sony data), daily_calendar.csv (every day + phase)
-├── notebooks/         # 01_eda.ipynb, 02_hypothesis_tests.ipynb
-├── figures/           # all charts used above
-├── src/               # clean_sony_export.py, collect_psn_data.py
+├── data/processed/   gameplay_daily.csv, daily_calendar.csv, wrapup_2025.csv
+├── notebooks/        01_eda, 02_hypothesis_tests, 03_extensions
+├── figures/          all charts
+├── src/              clean_sony_export.py, common.py, collect_psn_data.py
 └── requirements.txt
 ```
 
-## More figures
+<details>
+<summary><b>More figures</b></summary>
 
 | | |
 |---|---|
-| ![Monthly play time per season](figures/fifa_monthly_seasons.png) | ![Half-life permutation test](figures/half_life_permutation.png) |
-| ![Weekly hours by phase](figures/phases_hours_per_week.png) | ![Weekday profile](figures/weekday_profile.png) |
-| ![Game mix by year](figures/game_family_by_year.png) | |
+| ![Monthly play per season](figures/fifa_monthly_seasons.png) | ![Permutation test](figures/half_life_permutation.png) |
+| ![Weekly hours by phase](figures/phases_hours_per_week.png) | ![Cut-off sensitivity](figures/cutoff_sensitivity.png) |
+| ![Game mix by year](figures/game_family_by_year.png) | ![Autocorrelation](figures/autocorrelation.png) |
+
+</details>
