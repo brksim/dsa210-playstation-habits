@@ -1,6 +1,6 @@
 # The Half-Life of Hype 🎮
 
-### Seven years of my PlayStation data. Four FIFA seasons. One surprisingly consistent milestone.
+### Seven years of my PlayStation data. A remarkably consistent halfway point. A very different finish.
 
 **DSA 210 – Introduction to Data Science · Sabancı University · Fall 2026**<br>
 Individual course project by Berkay Şimşek
@@ -13,6 +13,8 @@ I requested my personal gameplay history from Sony to find out.
 |:---:|:---:|:---:|:---:|
 | recorded hours | calendar days (Jun 2019 – Nov 2026) | days with play | games |
 
+*All figures refer to gameplay recorded in Sony's "Gameplay Online" export, which contains about 49% of the hours shown in my 2025 PlayStation Wrap-Up – see [Data and its limits](#data-and-its-limits).*
+
 ---
 
 ## 1. The 95-day milestone
@@ -24,25 +26,29 @@ For each FIFA / FC edition I start the clock on the first day I played it and fo
 | Recorded hours | 191 | 307 | 201 | 209 |
 | **T50** | **93 days** | **100 days** | **90 days** | **97 days** |
 
-Seasons with 191 to 307 hours all reached their halfway point within the same **10-day range** (mean 95 days, SD 4.4). If I played the same amount every day, T50 would be 182 days. FIFA 21, which I played during exam preparation with only 47 hours, also has **T50 = 93 days**.
+Seasons with 191 to 307 hours all reached their halfway point within the same **10-day range** (mean 95 days, SD 4.4). If I played the same amount every day, T50 would be 182 days.
 
 ![Cumulative share of play time per edition](figures/fifa_cumulative_share.png)
 
-- **Front-loaded:** I play **2.4–2.9× more per day in the first 90 days** than in the rest of the season, and this holds for any cut-off from 60 to 150 days.
-- **Not chance:** shuffling the weeks of a season reaches 50% around week 26; the real seasons reach it in week 13–15 (permutation test, all four editions significant).
-- **Predictable:** predicting each new edition's T50 as the average of the earlier ones misses by 5.4 days on average (an even-play baseline misses by 86). My written-down prediction for the next edition I start: **T50 ≈ 95 days**.
+- **Early intensity** – daily play was **2.4–2.9× higher in the first 90 days** than in the rest of the season (and higher before the cut-off for cut-offs of 60, 90, 120 and 150 days too).
+- **Consistent midpoint** – all four high-activity editions reached T50 within a **10-day range**.
+- **Variable late season** – the time to reach 90% varied by **111 days** (next section).
+
+**How far does it go?** FIFA 21, which I played during exam preparation (46 hours in its window), also has T50 = 93 days. FIFA 22 and FIFA 23, with almost no play (2 h and 13 h, in the summer after YKS and my dorm year), reached T50 after 11 and 278 days – the pattern describes the seasons I actually played, not every edition. The four main editions hold 94% of my recorded FIFA/FC hours and can be recognised early: any threshold between 5 and 15 hours in the first 30 days selects exactly these four.
+
+**How solid is it?** Shuffling the weeks of a season reaches 50% around week 26; the real seasons reach it in week 13–15. With single-week shuffles all four editions are significant; with 4-week blocks, which keep more of the week-to-week dependence, two of four stay significant after correction. As a retrospective illustration, predicting each later high-activity edition's T50 from the average of the earlier ones misses by 5.4 days (previous edition: 8.0 days; even play: 86 days). My written-down prediction for the next edition I play a lot: **T50 ≈ 95 days**.
 
 ## 2. The halfway point is consistent – the ending is not
 
 ![T25, T50, T75 and T90 per edition](figures/season_milestones.png)
 
-The editions agree closely at 50%, but not at the other milestones: T75 spans 51 days and **T90 spans 111 days** (193–304). I reach the halfway point at almost the same time every year, but how long I keep playing after that varies a lot.
+The editions agree closely at 50%, but not at the other milestones: T75 spans 51 days and **T90 spans 111 days** (193–304). The time from T50 to T90 ranges from 100 days (FIFA 20) to 207 days (FC 26). I reach the halfway point at almost the same time every year; how long I keep playing after that varies a lot.
 
-## 3. When FIFA fades, gaming fades
+## 3. Do other games replace FIFA?
 
 ![FIFA/FC vs all other recorded play](figures/fifa_share_seasons.png)
 
-For FC 24–26 the new edition is almost all of my recorded play for six months. When FIFA hours drop in spring, **total** recorded play drops too: I am mostly not switching to other recorded games, I am playing less overall. The exception is summer (e.g. Call of Duty in summer 2025). Because every season starts in autumn, the season shape overlaps with the academic year, and the data cannot fully separate "interest in the game" from "time available".
+For FC 24–26 the new edition is almost all of my recorded play for six months. When its hours drop in spring, **other recorded games generally do not make up for it** – the exception is summer 2025, mostly Call of Duty. Games missing from the export (148 hours of Fortnite in 2025) could have, so this says nothing certain about my gaming overall. Every season also starts in autumn, so the season shape overlaps with the academic year.
 
 ## 4. When life gets in the way
 
@@ -51,8 +57,8 @@ For FC 24–26 the new edition is almost all of my recorded play for six months.
 | Life phase | Hours per week | Days with play |
 |---|:---:|:---:|
 | Before the pandemic (Jun 2019 – Mar 2020) | 4.0 | 34% |
-| COVID-19 lockdown (Mar – Jul 2020) | **10.4** | **84%** |
-| Grade 11, exam preparation starts | 2.0 | 37% |
+| COVID-19 lockdown (Mar – Jul 2020) | **10.3** | **84%** |
+| Grade 11, exam preparation starts | 1.9 | 37% |
 | **Grade 12 / YKS year** – console at home | **0.0** | **0%** |
 | **Prep year fall, dorm** – console not with me | 0.5 | 6% |
 | Prep year spring, after the Feb 2023 earthquakes (hybrid teaching, partly home) | 4.4 | 31% |
@@ -74,13 +80,17 @@ In the university period I play on **54% of weekend days vs 42% of weekdays** (+
 |---|---|
 | Longest streak of days with play | **45 days**, ending 6 May 2020 (lockdown) |
 | Longest period with no recorded play | **360 days**, ending 22 June 2022 (three days after YKS) |
-| Chance I play tomorrow if I played today | **72%** (16% if I did not) |
+| Busiest day | **13.0 hours**, 13 August 2025 |
+| Busiest week | **37.0 hours**, week ending 17 August 2025 |
+| Chance I play tomorrow if I played today (2019–2026) | **72%** (16% if I did not) |
 
 ---
 
 ## Statistical evidence
 
 All tests use α = 0.05 and a Bonferroni correction where several related tests are run. Play time is heavily skewed, so rank-based tests are used instead of t-tests / ANOVA. Details and code: [`notebooks/02_hypothesis_tests.ipynb`](notebooks/02_hypothesis_tests.ipynb).
+
+**How to read these p-values.** The hypotheses came from exploring the same data, so the tests are exploratory. Days and weeks are also not independent (lag-1 correlation ≈ 0.4–0.6; [autocorrelation chart](figures/autocorrelation.png)), which can make standard p-values too optimistic. The effect sizes remain informative; significance should be read with caution. The block-permutation check is the only test here that partly accounts for the dependence.
 
 <details>
 <summary><b>Show all tests and results</b></summary>
@@ -99,8 +109,6 @@ All tests use α = 0.05 and a Bonferroni correction where several related tests 
 
 T50 consistency is reported descriptively (mean 95, SD 4.4, range 10 days) rather than with another test.
 
-**How to read these p-values.** The hypotheses came from exploring the same data, so the tests are exploratory. Days and weeks are also not independent (a day's play correlates ≈ 0.5 with the day before; [autocorrelation chart](figures/autocorrelation.png)), which makes p-values too small. The large effects survive this; the borderline weekday result does not.
-
 </details>
 
 ## Data and its limits
@@ -114,7 +122,7 @@ T50 consistency is reported descriptively (mean 95, SD 4.4, range 10 days) rathe
 **The data is incomplete.** For 2025 the gameplay sheet holds **326 of the 667 hours** in Sony's Wrap-Up (49%). Fortnite (148 h) and God of War Ragnarök (31 h) are missing entirely, and even FC 25 and FC 26 have only 48% and 63% of their Wrap-Up hours. All results are therefore about *recorded* gameplay; totals are underestimates. The timing results assume that the recorded share of a game's play stays roughly stable over a season, which I cannot verify. Details: [`notebooks/03_extensions.ipynb`](notebooks/03_extensions.ipynb), section 1.
 
 **Other limitations**
-- Four main seasons (plus FIFA 21 as a check); FIFA 22 and 23 have too few hours, FIFA 19 started before the export.
+- Four main seasons; FIFA 21 agrees with them, FIFA 22 and 23 (almost no play) do not, and FIFA 19 started before the export.
 - The hypotheses were formed from the same data (exploratory analysis).
 - Consecutive days and weeks are strongly correlated.
 - Life-phase boundaries are approximate, from memory.
