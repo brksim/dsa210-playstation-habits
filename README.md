@@ -1,6 +1,6 @@
 # The Half-Life of Hype 🎮
 
-### Seven years of my PlayStation data. A remarkably consistent halfway point. A very different finish.
+### Seven years of my PlayStation data. A remarkably consistent halfway point. A very different second half.
 
 **DSA 210 – Introduction to Data Science · Sabancı University · Fall 2026**<br>
 Individual course project by Berkay Şimşek
@@ -32,17 +32,19 @@ Seasons with 191 to 307 hours all reached their halfway point within the same **
 
 - **Early intensity** – daily play was **2.4–2.9× higher in the first 90 days** than in the rest of the season (and higher before the cut-off for cut-offs of 60, 90, 120 and 150 days too).
 - **Consistent midpoint** – all four high-activity editions reached T50 within a **10-day range**.
-- **Variable late season** – the time to reach 90% varied by **111 days** (next section).
+- **Variable second half** – the time to reach 90% varied by **111 days** (next section).
 
-**How far does it go?** FIFA 21, which I played during exam preparation (46 hours in its window), also has T50 = 93 days. FIFA 22 and FIFA 23, with almost no play (2 h and 13 h, in the summer after YKS and my dorm year), reached T50 after 11 and 278 days – the pattern describes the seasons I actually played, not every edition. The four main editions hold 94% of my recorded FIFA/FC hours and can be recognised early: any threshold between 5 and 15 hours in the first 30 days selects exactly these four.
+**How far does it go?** FIFA 21, which I played during exam preparation (46 hours in its window), also has T50 = 93 days. FIFA 22 and FIFA 23, with almost no play (2 h and 13 h, in the summer after YKS and my dorm year), reached T50 after 11 and 278 days – the pattern describes the seasons I actually played, not every edition. The four main editions account for about 94% of recorded FIFA/FC hours across the 365-day windows of the seven editions with a known start, and they can be recognised early: any threshold between 5 and 15 hours in the first 30 days selects exactly these four.
 
 **How solid is it?** Shuffling the weeks of a season reaches 50% around week 26; the real seasons reach it in week 13–15. With single-week shuffles all four editions are significant; with 4-week blocks, which keep more of the week-to-week dependence, two of four stay significant after correction. As a retrospective illustration, predicting each later high-activity edition's T50 from the average of the earlier ones misses by 5.4 days (previous edition: 8.0 days; even play: 86 days). My written-down prediction for the next edition I play a lot: **T50 ≈ 95 days**.
 
-## 2. The halfway point is consistent – the ending is not
+## 2. The halfway point is consistent – the second half is not
 
 ![T25, T50, T75 and T90 per edition](figures/season_milestones.png)
 
-The editions agree closely at 50%, but not at the other milestones: T75 spans 51 days and **T90 spans 111 days** (193–304). The time from T50 to T90 ranges from 100 days (FIFA 20) to 207 days (FC 26). I reach the halfway point at almost the same time every year; how long I keep playing after that varies a lot.
+The editions agree closely at 50%, but not at the other milestones: T75 spans 51 days and **T90 spans 111 days** (193–304). I reach 50% of my recorded hours at almost the same point each season, but **the time needed to accumulate the next 40% varies from 100 to 207 days**.
+
+T90 is not the day I stop playing: my last play day falls between day 311 and 357 in every season – for the three seasons followed by a new edition, within two months before it arrived. What differs is how much I still play in the late season.
 
 ## 3. Do other games replace FIFA?
 
